@@ -1,0 +1,68 @@
+[tool.poetry]
+name = "ai-test-automation"
+version = "1.0.0"
+description = "Universal AI Test Automation Agent - Works with any project, any framework, any AI pr"
+authors = ["AI Test Automation Team"]
+readme = "README.md"
+license = "Proprietary"
+packages = [{include = ".windsurf"}]
+
+[tool.poetry.dependencies]
+python = "^3.8"
+python-dotenv = "^1.0.0"
+requests = "^2.31.0"
+
+# AI Providers (optional)
+openai = {version = "^1.0.0", optional = true}
+anthropic = {version = "^0.18.0", optional = true}
+google-generativeai = {version = "^0.3.0", optional = true}
+
+# Test Frameworks (optional)
+robotframework = {version = "^6.0.0", optional = true}
+pytest = {version = "^7.0.0", optional = true}
+
+[tool.poetry.extras]
+# Install with: poetry install -E openai
+openai = ["openai"]
+anthropic = ["anthropic"]
+google = ["google-generativeai"]
+all-ai = ["openai", "anthropic", "google-generativeai"]
+
+# Install with: poetry install -E robot
+robot = ["robotframework"]
+pytest = ["pytest"]
+all-frameworks = ["robotframework", "pytest"]
+
+# Install everything: poetry install -E all
+all = ["openai", "anthropic", "google-generativeai", "robotframework", "pytest"]
+
+[tool.poetry.group.dev.dependencies]
+pytest = "^7.0.0"
+black = "^23.0.0"
+flake8 = "^6.0.0"
+mypy = "^1.0.0"
+
+[tool.poetry.scripts]
+# CLI commands
+ai-report = "windsurf.skills.ai_regression_reporter.resources.generate_report:main"
+ai-verify = "verify_setup:main"
+
+[build-system]
+requires = ["poetry-core"]
+build-backend = "poetry.core.masonry.api"
+
+[tool.black]
+line-length = 100
+target-version = ['py38']
+
+[tool.mypy]
+python_version = "3.8"
+strict = true
+warn_return_any = true
+warn_unused_configs = false
+
+[tool.pytest]
+testpaths = ["tests"]
+python_files = ["test_*.py"]
+python_classes = ["Test*"]
+python_functions = ["test_*"]
